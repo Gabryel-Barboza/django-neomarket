@@ -3,16 +3,16 @@ import uuid
 from django.contrib.auth.models import AbstractUser
 from django.db import models
 
-# Create your models here.
-
 
 class User(AbstractUser):
-    # ID sequencial internamente para performance de busca
+    # UUID publico — o ID sequencial interno nunca e exposto na API
     uuid = models.UUIDField(
         'Identificador', unique=True, editable=False, default=uuid.uuid4
     )
+    # Email unico usado como USERNAME_FIELD para login
     email = models.EmailField('Email', unique=True)
 
+    # Login via email; username ainda existe mas e opcional no fluxo
     USERNAME_FIELD = 'email'
     REQUIRED_FIELDS = ('username',)
 

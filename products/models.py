@@ -4,11 +4,11 @@ from django.db import models
 
 from users.models import User
 
-# Create your models here.
-
 
 class Product(models.Model):
+    # UUID como identificador publico do produto na API
     uuid = models.UUIDField('Identificador', unique=True, default=uuid.uuid4)
+    # Dono do produto — relacao N:1 com User
     owner = models.ForeignKey(
         User,
         verbose_name='Dono do produto',

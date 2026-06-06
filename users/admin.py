@@ -4,12 +4,13 @@ from django.contrib.auth.admin import UserAdmin as BaseUserAdmin
 from .forms import CustomUserChangeForm, CustomUserCreationForm
 from .models import User
 
-# Register your models here.
+# Admin do modelo User customizado — usa forms especificos para criacao/edicao
 
 admin.register(User)
 
 
 class UserAdmin(BaseUserAdmin):
+    # Forms adaptados ao User customizado (com email, sem username obrigatorio)
     form = CustomUserChangeForm
     add_form = CustomUserCreationForm
 
@@ -20,6 +21,7 @@ class UserAdmin(BaseUserAdmin):
 
     ordering = ('date_joined',)
 
+    # Campos exibidos na tela de criar novo usuario no admin
     add_fieldsets = (
         'Novo Usuario',
         {

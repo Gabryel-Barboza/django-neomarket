@@ -1,11 +1,12 @@
 services:
+  # Servidor Django — aplicacao principal
   server:
     container_name: django
     build: .
     env_file:
       - .env
     volumes:
-      - .:/app
+      - .:/app              # Codigo fonte montado para hot-reload
       - django-uploads:/app/media
     networks:
       - neomarket-net
@@ -14,8 +15,9 @@ services:
     command: ["/bin/sh", "./start.sh"]
     depends_on:
       db:
-        condition: service_healthy
+        condition: service_healthy   # So sobe quando o banco estiver pronto
 
+  # Banco de dados PostgreSQL
   db:
     container_name: postgres-db
     image: postgres:18.3-bookworm

@@ -8,14 +8,13 @@ from .models import Product
 from .serializers import ProductSerializer
 
 
-# Create your views here.
 class ProductViewset(ModelViewSet):
     serializer_class = ProductSerializer
-    # queryset = Product.objects.all() # limitado por paginação para evitar estouro de memória
+    # GET liberado para todos; POST/PUT/DELETE exigem token JWT
     permission_classes = [IsAuthenticatedOrReadOnly]
 
+    # Aplica filtros por search (nome) e min_price antes de retornar
     def get_queryset(self):
-        # Sobrescrever recuperação do queryset com filtros
         queryset = Product.objects.select_related('owner').filter(is_active=True)
 
         search_term = self.request.query_params.get('search')
@@ -29,15 +28,16 @@ class ProductViewset(ModelViewSet):
 
         return queryset
 
+    # Injeta automaticamente o usuario logado como dono do produto
     def perform_create(self, serializer):
-        # Antes de salvar, adiciona quem criou o produto automaticamente
         serializer.save(owner=self.request.user)
 
+    # Soft-delete: desativa o produto em vez de remover do banco
     def perform_destroy(self, instance):
-        # Torna um produto desativado ao invés de deletar
         instance.is_active = False
         instance.save()
 
+    # Action customizada: aplica desconto percentual ao preco
     @action(
         detail=True, methods=['post'], permission_classes=[IsAuthenticatedOrReadOnly]
     )

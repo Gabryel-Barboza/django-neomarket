@@ -4,10 +4,12 @@ from .models import Product
 
 
 class ProductSerializer(serializers.ModelSerializer):
-    # Id interno oculto, usa id externo
+    # Mapeia 'id' do JSON para 'uuid' do model — cliente nunca ve o PK sequencial
     id = serializers.UUIDField(source='uuid', read_only=True)
+    # Campo calculado na serializacao (nao existe no banco)
     is_premium = serializers.SerializerMethodField()
 
+    # Impede precos abaixo de R$ 1,00
     def validate_price(self, value: float):
         if value < 1:
             raise serializers.ValidationError(
@@ -15,6 +17,7 @@ class ProductSerializer(serializers.ModelSerializer):
             )
         return value
 
+    # Bloqueia nomes genericos comuns (testes, placeholder, etc.)
     def validate_name(self, value: str):
         common_names = ('teste', 'test', 'product', 'produto', 'produtox')
 
@@ -24,9 +27,11 @@ class ProductSerializer(serializers.ModelSerializer):
             )
         return value
 
+    # Produto e premium se o preco ultrapassa R$ 500
     def get_is_premium(self, obj):
         return obj.price > 500
 
+    # Serializa o owner como objeto aninhado {id, username, email}
     def to_representation(self, instance):
         representation = super().to_representation(instance)
 
@@ -40,4 +45,5 @@ class ProductSerializer(serializers.ModelSerializer):
     class Meta:
         model = Product
         fields = ('id', 'name', 'price', 'is_premium', 'owner')
+        # Owner e preenchido automaticamente pela view (usuario logado)
         read_only_fields = ('owner',)
