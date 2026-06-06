@@ -19,7 +19,8 @@ class Product(models.Model):
     name = models.CharField('Nome do Produto', max_length=100)
     price = models.DecimalField('Preço do Produto', max_digits=12, decimal_places=2)
     stock = models.IntegerField('Estoque do Produto')
-    created_at = models.DateTimeField('Produto adicionado em', auto_now_add=True)
+    created_at = models.DateTimeField('Produto Adicionado em', auto_now_add=True)
+    is_active = models.BooleanField('Produto Ativo', default=True)
 
     def __str__(self):
         return f'{self.created_at} : {self.name} : {self.price} : {self.owner}'

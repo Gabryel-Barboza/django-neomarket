@@ -46,4 +46,7 @@ class ProductSerializer(serializers.ModelSerializer):
         model = Product
         fields = ('id', 'name', 'price', 'is_premium', 'owner')
         # Owner e preenchido automaticamente pela view (usuario logado)
-        read_only_fields = ('owner',)
+        read_only_fields = (
+            'id',
+            'owner',
+        )

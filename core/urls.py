@@ -22,10 +22,12 @@ from django.urls import include, path
 from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
 
 urlpatterns = [
-    path('admin/', admin.site.urls),                                     # Django Admin
-    path('api/token/', TokenObtainPairView.as_view(), name='get_auth_token'),          # Login → JWT
-    path('api/refreshtoken/', TokenRefreshView.as_view(), name='refresh_auth_token'),  # Renovar token
-    path('products/', include('products.urls')),                          # CRUD de produtos
+    path('admin/', admin.site.urls),  # Django Admin
+    # Login → JWT
+    path('api/token/', TokenObtainPairView.as_view(), name='get_auth_token'),
+    # Renovar token
+    path('api/refreshtoken/', TokenRefreshView.as_view(), name='refresh_auth_token'),
+    path('', include('products.urls')),  # CRUD de produtos
 ]
 
 if settings.DEBUG:
